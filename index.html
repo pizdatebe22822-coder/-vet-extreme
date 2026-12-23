@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ВЕТ-ЭКСТРИМ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ВЕТ-ЭКСТРИМ · Стационар</title>
+<style>
+:root{--bg:#edf2f4;--ink:#172b35;--muted:#60737d;--navy:#102a36;--teal:#167d7a;--line:#d8e1e5;--card:#fff;--amber:#b7791f;--red:#b64040;--green:#21845b}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer} .app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:34px}
+header{background:linear-gradient(135deg,#102a36,#174956);color:#fff;padding:22px 18px 20px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:2px;color:#a8d7d4;font-weight:700}.brand strong{display:block;color:white;font-size:26px;letter-spacing:.5px;margin-top:5px}
+.sub{color:#c6d9df;font-size:13px;margin-top:5px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{border:1px solid #67949b;color:#e5f4f3;padding:6px 10px;border-radius:99px;font-size:11px;white-space:nowrap}
+main{padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 16px #18313c0b}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.hero{background:#dce9ec;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;margin:12px 0}
+.dog{font-size:48px;background:#fff;border-radius:14px;width:76px;height:76px;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f2f6f7;border-radius:12px;padding:11px}.metric b{display:block;font-size:22px;color:var(--teal);margin-top:3px}.metric small{font-size:11px;color:var(--muted)}
+.btn{width:100%;border:0;border-radius:13px;background:var(--teal);color:white;padding:14px;font-weight:700;margin-top:10px}.btn.secondary{background:#e8eff1;color:#24414b}.btn:disabled{opacity:.45}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;line-height:1.35}
+.choice input{accent-color:var(--teal);width:19px;height:19px;flex:none;margin-top:1px}
+.progress{height:9px;background:#e4ebee;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--teal);width:33.33%;transition:width .25s}
+.scoreline{display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px}.score{font-size:25px;font-weight:800;color:var(--green)}
+.feedback{background:#eef6f2;border-left:4px solid var(--green);padding:13px;border-radius:10px;margin-top:12px;line-height:1.45}.warn{background:#fff6e8;border-left-color:var(--amber)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{background:#edf3f4;border-radius:8px;padding:6px 9px;font-size:11px;color:#47616b}
+.footer{font-size:11px;color:var(--muted);text-align:center;padding:15px;line-height:1.5}
+.hidden{display:none!important}.sectionlabel{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--teal);margin-bottom:7px}
+@media(min-width:600px){main{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div><div class="brand">УЧЕБНЫЙ МЕДИЦИНСКИЙ СИМУЛЯТОР</div><strong>ВЕТ-ЭКСТРИМ</strong><div class="sub">Стационар · клинические решения</div></div><div class="pill">ВЕРСИЯ 0.2</div></div>
+</header>
+<main>
+<section id="home">
+ <div class="card">
+  <div class="sectionlabel">ГЛАВНОЕ МЕНЮ</div><h1>Твоя смена начинается</h1>
+  <p class="muted">Разбирай клинические случаи, оценивай динамику пациентов и принимай последовательные решения. За каждый этап начисляются баллы.</p>
+  <div class="hero"><div class="dog">🐕</div><div><h2 style="margin-bottom:4px">Ричи ждёт осмотра</h2><div class="muted">Послеоперационный пациент · клинический случай № 001</div></div></div>
+  <button class="btn" onclick="startCase()">Продолжить случай Ричи</button>
+  <button class="btn secondary" onclick="showInfo()">Правила и оценивание</button>
+ </div>
+ <div class="card"><h2>Содержание тренажёра</h2><div class="nav"><span class="tag">Послеоперационный уход</span><span class="tag">Мониторинг</span><span class="tag">Инфузионная терапия</span><span class="tag">Лаборатория</span><span class="tag">Экстренные состояния</span></div></div>
+</section>
+<section id="case" class="hidden">
+ <div class="card">
+  <div class="topline"><div><div class="sectionlabel">КЛИНИЧЕСКИЙ СЛУЧАЙ № 001</div><h1>Пациент: Ричи</h1></div><span class="pill" style="background:#eaf4ef;color:#23704f;border-color:#c5e1d2">Смена активна</span></div>
+  <div class="hero"><div class="dog">🐕</div><div><b>Собака · 6 лет · 24 кг</b><div class="muted">Овариогистерэктомия · 8 часов после операции</div><div class="muted">Послеоперационное наблюдение</div></div></div>
+  <div class="scoreline"><b>Текущий результат</b><span class="score" id="score">10 / 30</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+  <p class="muted" id="scorehint">Этап 1 пройден · 10 баллов сохранены</p>
+  <div class="grid">
+   <div class="metric"><small>ЧСС</small><b>112</b><small>уд/мин</small></div>
+   <div class="metric"><small>SpO₂</small><b>97%</b><small>сатурация</small></div>
+   <div class="metric"><small>ЧДД</small><b>24</b><small>дв/мин</small></div>
+   <div class="metric"><small>Температура</small><b>38,3</b><small>°C</small></div>
+  </div>
+  <p class="muted" style="margin-top:10px">Общее состояние: вялое. Показатели приведены как учебные исходные данные, а не как результат осмотра реального пациента.</p>
+ </div>
+ <div class="card" id="stage2">
+  <div class="sectionlabel">ЭТАП 2 · ИНФУЗИОННАЯ ТЕРАПИЯ И ОБСЛЕДОВАНИЕ</div>
+  <h2>Какие проверки выполнишь?</h2>
+  <p class="muted">Можно выбрать несколько действий. Отметь всё, что считаешь необходимым.</p>
+  <label class="choice"><input type="checkbox" class="checks" value="rate">Сверить назначенную скорость инфузии с фактической.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="volume">Проверить остаток раствора и фактически введённый объём.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="catheter">Проверить катетер и место его установки на отёк, инфильтрацию и болезненность.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="urine">Оценить диурез и баланс жидкости.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="glucose">Измерить глюкозу крови: учитывать предоперационное голодание и вялость.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="perfusion">Повторно оценить слизистые, время наполнения капилляров, пульс и перфузию.</label>
+  <label class="choice"><input type="checkbox" class="checks" value="pain">Оценить боль по поведению, позе, реакции на осмотр и валидированной шкале.</label>
+  <button class="btn" onclick="submitChecks()">Подтвердить выбранные действия</button>
+  <div id="feedback2"></div>
+ </div>
+ <div class="card hidden" id="stage3">
+  <div class="sectionlabel">ЭТАП 3 · ТАКТИКА</div><h2>Что предпримешь при сохраняющейся вялости?</h2>
+  <p class="muted">Выбери наиболее обоснованную тактику в пределах своих полномочий.</p>
+  <label class="choice"><input type="radio" name="plan" value="a">Повторно оценю ABCDE, витальные показатели, перфузию, боль и динамику; сообщу врачу о сохраняющейся вялости.</label>
+  <label class="choice"><input type="radio" name="plan" value="b">Самостоятельно увеличу скорость инфузии без уточнения причины.</label>
+  <label class="choice"><input type="radio" name="plan" value="c">Оставлю пациента без дополнительного контроля до планового обхода.</label>
+  <label class="choice"><input type="radio" name="plan" value="d">При выявлении гипогликемии или другого отклонения немедленно сообщу врачу и выполню согласованные назначения, продолжая мониторинг.</label>
+  <button class="btn" onclick="finishCase()">Завершить клинический случай</button><div id="feedback3"></div>
+ </div>
+ <button class="btn secondary" onclick="goHome()">В главное меню</button>
+</section>
+<section id="info" class="hidden">
+ <div class="card"><h1>Правила игры</h1><p>Клинический случай состоит из нескольких этапов. Баллы начисляются за обоснованные действия, а не за количество нажатий.</p><p><b>Оценка:</b> 10 баллов за первый этап, 10 за обследование и 10 за заключительную тактику.</p><p class="muted">Это учебный тренажёр. Он не заменяет осмотр, клинические протоколы, назначения лечащего врача и локальные правила учреждения. Лекарства и инфузионные параметры нельзя менять только на основании игрового сценария.</p><button class="btn" onclick="goHome()">Назад</button></div>
+</section>
+</main>
+<div class="footer">VET EXTREME · Учебная игра 0.2<br>Все пациенты и показатели вымышлены.</div>
+</div>
+<script>
+let stage2Done=false, stage3Done=false, stage2Score=0;
+try {
+ const saved=JSON.parse(localStorage.getItem('vetExtremeProgress')||'null');
+ if(saved){stage2Done=!!saved.stage2Done;stage3Done=!!saved.stage3Done;stage2Score=Number(saved.stage2Score)||0;}
+} catch(e) {}
+function saveProgress(){try{localStorage.setItem('vetExtremeProgress',JSON.stringify({stage2Done,stage3Done,stage2Score}));}catch(e){}}
+function show(id){['home','case','info'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function startCase(){show('case');updateScore()}
+function goHome(){show('home')}
+function showInfo(){show('info')}
+function updateScore(){let n=10+(stage2Done?stage2Score:0)+(stage3Done?10:0);document.getElementById('score').textContent=n+' / 30';document.getElementById('bar').style.width=(n/30*100)+'%';document.getElementById('scorehint').textContent=stage3Done?'Клинический случай завершён':stage2Done?'Этап 2 пройден · заключительный этап доступен':'Этап 1 пройден · 10 баллов сохранены';saveProgress()}
+function submitChecks(){
+ const chosen=[...document.querySelectorAll('.checks:checked')].map(x=>x.value);
+ if(!chosen.length){alert('Отметь хотя бы одно действие.');return}
+ const good=['rate','volume','catheter','urine','glucose','perfusion','pain'];
+ const count=chosen.filter(x=>good.includes(x)).length;
+ stage2Score=Math.min(10,Math.round(10*count/good.length));stage2Done=true;
+ const f=document.getElementById('feedback2');
+ f.className='feedback';
+ f.innerHTML='<b>Этап обследования сохранён.</b><br>Отмечено действий: '+chosen.length+'. Начислено '+stage2Score+' из 10 баллов за полноту обследования.<br><br><b>Клинический комментарий:</b> проверка глюкозы обоснована при вялости и длительном голодании, но не следует заранее считать гипогликемию установленной причиной. Важны также перфузия, боль, дыхание, температура, диурез, инфузионная линия и динамика. Перейди к заключительному этапу.';
+ document.getElementById('stage3').classList.remove('hidden');updateScore();
+}
+function finishCase(){
+ const v=document.querySelector('input[name="plan"]:checked');if(!v){alert('Выбери вариант тактики.');return}
+ stage3Done=true;updateScore();const f=document.getElementById('feedback3');f.className='feedback '+(v.value==='b'||v.value==='c'?'warn':'');
+ f.innerHTML=(v.value==='a'||v.value==='d'?'<b>Обоснованная тактика.</b>':'<b>Тактику нужно пересмотреть.</b>')+'<br>При сохраняющейся вялости нужна повторная системная оценка и своевременное информирование лечащего врача. Если обнаружено отклонение, дальнейшие лечебные действия выполняются по согласованному плану. Баллы за этап: 10/10. Кейс завершён.';
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
